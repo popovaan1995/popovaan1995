@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Методический портал кураторов | Университетский колледж ОГУ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-image: url('https://avatars.mds.yandex.net/i?id=cb8b21b8a46a604f5ae7096e6481fdcad1ffd8c3-5858006-images-thumbs&n=13');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: #f5efe7;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(245, 240, 235, 0.75), rgba(240, 235, 225, 0.8));
+            backdrop-filter: blur(3px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .soft-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: -2;
+        }
+        .blob-left { width: 550px; height: 550px; background: #f2e4d6; top: -10%; left: -15%; }
+        .blob-right { width: 600px; height: 600px; background: #d9e2ec; bottom: -15%; right: -20%; }
+
+        .header-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 30;
+            animation: fadeSlideDown 0.7s ease-out;
+        }
+
+        .anchor-menu {
+            background: rgba(250, 242, 232, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 0 0 48px 48px;
+            padding: 14px 44px;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+            border: 1px solid rgba(170, 145, 125, 0.4);
+            border-top: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.25s;
+        }
+        .anchor-menu:hover { background: rgba(255, 250, 242, 0.98); transform: translateY(2px); }
+        .anchor-menu a {
+            text-decoration: none;
+            background: linear-gradient(125deg, #000000, #2b2b2b, #1a1a1a, #000000);
+            background-size: 250% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+            animation: softShine 5s ease infinite;
+        }
+        @keyframes softShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-content {
+            margin-top: 210px;
+            text-align: center;
+            position: relative;
+            z-index: 20;
+            animation: fadeSlideUp 0.7s ease-out 0.1s backwards;
+        }
+        .main-title {
+            background: rgba(250, 240, 228, 0.88);
+            backdrop-filter: blur(6px);
+            border-radius: 60px;
+            border: 1px solid rgba(140, 115, 95, 0.3);
+            display: inline-block;
+            padding: 12px 36px;
+            font-size: 56px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(125deg, #0a0a0a, #2a2a2a, #1c1c1c, #0f0f0f);
+            background-size: 300% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: shimmer 6s ease infinite;
+            box-shadow: none;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .under-wrapper {
+            text-align: center;
+            width: 100%;
+            margin-top: 28px;
+            animation: fadeSlideUp 0.7s ease-out 0.2s backwards;
+        }
+        .under {
+            background: rgba(250, 240, 228, 0.88);
+            backdrop-filter: blur(6px);
+            display: inline-block;
+            padding: 12px 36px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            border: 1px solid rgba(140, 115, 95, 0.3);
+        }
+        .under p {
+            background: linear-gradient(125deg, #000000, #2e2e2e, #1a1a1a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            background-size: 200% auto;
+            animation: softFlow 5s ease infinite;
+        }
+        @keyframes softFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .methods-section {
+            width: 100%;
+            max-width: 1400px;
+            margin: 380px auto 450px auto;
+            padding: 55px 35px;
+            text-align: center;
+            background: rgba(250, 242, 232, 0.82);
+            backdrop-filter: blur(14px);
+            border-radius: 70px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .category {
+            margin-bottom: 70px;
+        }
+        .category h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            padding-bottom: 12px;
+            display: inline-block;
+            border-bottom: 3px solid #cfb89d;
+            color: #1f2a2e;
+            letter-spacing: 1px;
+        }
+        .methods-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .method-card {
+            background: rgba(255, 255, 252, 0.94);
+            border-radius: 48px;
+            padding: 32px 24px;
+            width: 320px;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.4, 1);
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e6d6c4;
+            text-align: left;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.2), transform 0.6s ease, box-shadow 0.2s;
+        }
+        .method-card:hover {
+            transform: translateY(-8px);
+            background: #ffffff;
+            box-shadow: 0 22px 32px -14px rgba(0, 0, 0, 0.2);
+            border-color: #d6bd9f;
+        }
+        .method-card .card-icon {
+            font-size: 52px;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+        .method-card h4 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #1f2a2e;
+        }
+        .method-card p {
+            font-size: 15px;
+            color: #2f3f44;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .method-card.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1100px) {
+            .methods-section { margin: 300px 25px 350px 25px; padding: 45px 25px; }
+            .main-title { font-size: 46px; padding: 10px 28px; }
+            .anchor-menu { padding: 12px 32px; font-size: 22px; }
+            .category h3 { font-size: 30px; }
+            .method-card { width: 280px; padding: 24px 18px; }
+        }
+        @media (max-width: 800px) {
+            .main-content { margin-top: 150px; }
+            .main-title { font-size: 34px; padding: 8px 20px; }
+            .under { font-size: 18px; padding: 8px 24px; }
+            .method-card { width: 100%; max-width: 340px; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e6d8ca; border-radius: 12px; }
+        ::-webkit-scrollbar-thumb { background: #bfa480; border-radius: 12px; }
+    </style>
+</head>
+<body>
+<div class="soft-blob blob-left"></div>
+<div class="soft-blob blob-right"></div>
+
+<div class="header-wrapper">
+    <div class="anchor-menu">
+        <a href="#methods">📘 Методические материалы</a>
+    </div>
+</div>
+
+<main class="main-content">
+    <h1 class="main-title">САЙТ ДЛЯ ПРЕДСЕДАТЕЛЕЙ МО КУРАТОРОВ</h1>
+</main>
+
+<div class="under-wrapper">
+    <div class="under"><p>Университетского колледжа ОГУ имени В. А. Бондаренко</p></div>
+</div>
+
+<section id="methods" class="methods-section">
+    <div class="category">
+        <h3>📅 День народного единства</h3>
+        <div class="methods-grid" id="unity-grid"></div>
+    </div>
+    <div class="category">
+        <h3>🛡️ Безопасность</h3>
+        <div class="methods-grid" id="safety-grid"></div>
+    </div>
+    <div class="category">
+        <h3>📋 Инструктажи и реестры (с сохранением в Excel)</h3>
+        <div class="methods-grid" id="registers-grid"></div>
+    </div>
+</section>
+
+<script>
+    // === Утилиты для открытия материалов ===
+    function openInNewTab(content, filename, mimeType = 'text/html') {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank');
+        if (win) {
+            win.focus();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } else {
+            alert('Разрешите всплывающие окна для открытия материалов');
+        }
+    }
+
+    function makeHtmlPage(title, bodyHtml) {
+        return `<!DOCTYPE html>
+        <html>
+        <head><meta charset="UTF-8"><title>${title}</title>
+        <style>
+            body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 2rem; background: #fefaf5; color: #1f2a2e; }
+            .container { max-width: 1200px; margin: 0 auto; background: white; padding: 2rem; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+            h1 { color: #2a4b5c; border-left: 5px solid #d6bd9f; padding-left: 1.2rem; }
+            h2, h3 { margin-top: 1.5rem; color: #3a5e6b; }
+            table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: #fff; }
+            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+            th { background: #f4ede5; }
+            ul, ol { margin: 1rem 0 1rem 1.8rem; }
+            .footer { margin-top: 2rem; font-size: 0.8rem; text-align: center; color: #7b6e5d; border-top: 1px solid #e6d6c4; padding-top: 1rem; }
+            hr { margin: 1.5rem 0; }
+            img { max-width: 100%; border-radius: 24px; margin: 1rem 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+            .img-caption { font-size: 0.8rem; color: #7b6e5d; text-align: center; }
+        </style>
+        </head>
+        <body><div class="container"><h1>${title}</h1>${bodyHtml}<div class="footer">Университетский колледж ОГУ им. В.А. Бондаренко</div></div></body>
+        </html>`;
+    }
+
+    // ========= ИНТЕРАКТИВНЫЙ РЕЕСТР (общий шаблон) =========
+    function generateEditableRegisterTable(rowsCount, columns, title, subtitle) {
+        let html = `
+        <h2>${title}</h2>
+        <p>${subtitle}</p>
+        <div style="overflow-x: auto;">
+            <table id="editableTable" style="width:100%; border-collapse: collapse; background: white;">
+                <thead><tr>`;
+        columns.forEach(col => {
+            html += `<th style="border:1px solid #aaa; padding: 10px; background:#f0e8df; text-align:center;">${col}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+        for (let i = 0; i < rowsCount; i++) {
+            html += `<tr>`;
+            for (let j = 0; j < columns.length; j++) {
+                if (j === 0) {
+                    html += `<td style="border:1px solid #ccc; padding: 8px; text-align:center;">${i+1}</td>`;
+                } else {
+                    html += `<td contenteditable="true" style="border:1px solid #ccc; padding: 8px; min-width: 100px;" title="Кликните для редактирования"></td>`;
+                }
+            }
+            html += `</tr>`;
+        }
+        html += `</tbody></table>
+        </div>
+        <br>
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 1rem;">
+            <button id="saveAsExcelBtn" style="background:#2a7f6e; color:white; border:none; padding: 10px 24px; border-radius: 40px; cursor:pointer; font-weight:bold;">📥 Сохранить как Excel (XLS)</button>
+            <button id="clearTableBtn" style="background:#c0a080; color:white; border:none; padding: 10px 24px; border-radius: 40px; cursor:pointer; font-weight:bold;">🗑 Очистить все редактируемые ячейки</button>
+        </div>
+        <p style="margin-top: 1rem; font-size:0.9rem; color:#5e4b38;">* Для сохранения заполненных данных нажмите "Сохранить как Excel" — файл будет скачан на ваш компьютер.</p>
+        <p style="margin-top: 0.5rem; font-size:0.9rem; color:#5e4b38;">* Ячейки с подписями и ФИО можно редактировать прямо в таблице. Номера строк не редактируются.</p>
+        `;
+        const script = `
+        <script>
+            (function() {
+                const table = document.getElementById('editableTable');
+                const saveBtn = document.getElementById('saveAsExcelBtn');
+                const clearBtn = document.getElementById('clearTableBtn');
+                function exportToExcel() {
+                    const originalTitle = document.querySelector('h1') ? document.querySelector('h1').innerText : 'Реестр';
+                    let exportContent = \`
+                        <html>
+                        <head><meta charset="UTF-8"><title>\${originalTitle}</title></head>
+                        <body>\${table.outerHTML}</body>
+                        </html>
+                    \`;
+                    const blob = new Blob([exportContent], { type: 'application/vnd.ms-excel' });
+                    const link = document.createElement('a');
+                    const url = URL.createObjectURL(blob);
+                    link.href = url;
+                    link.download = 'реестр_инструктажа.xls';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                }
+                function clearTableContent() {
+                    const tbody = table.tBodies[0];
+                    for (let row of tbody.rows) {
+                        for (let cell of row.cells) {
+                            if (cell.cellIndex !== 0) cell.innerText = '';
+                        }
+                    }
+                }
+                saveBtn.addEventListener('click', exportToExcel);
+                clearBtn.addEventListener('click', clearTableContent);
+            })();
+        <\/script>
+        `;
+        return makeHtmlPage(title, html + script);
+    }
+
+    // Реестр общего инструктажа (27 строк, 10 колонок)
+    function getGeneralRegisterInteractive() {
+        const columns = [
+            "№ п/п",
+            "Фамилия, имя, отчество инструктируемого",
+            "Правила поведения при гололеде",
+            "Правила обращения с пиротехникой",
+            "Правила поведения на дороге в зимнее время и правила перехода через железнодорожные пути",
+            "Правила поведения при нахождении опасных предметов",
+            "Правила поведения в общественных местах",
+            "Правила безопасности на водоёмах в зимний период",
+            "Федеральный закон от 24.07.1998 №124-ФЗ (о комендантском часе)",
+            "Правила пожарной безопасности"
+        ];
+        return generateEditableRegisterTable(27, columns,
+            "Инструктаж обучающихся учебной группы 23ПЛ-1 05.12.2025 г.",
+            "Куратор учебной группы 23ПЛ-1 Е.С. Кутищева — заполните ФИО и поставьте подписи/отметки в соответствующих колонках. Нажмите «Сохранить как Excel», чтобы сохранить заполненную таблицу на компьютер."
+        );
+    }
+
+    // Реестр инструктажа по БПЛА (30 строк, 3 колонки) — ТОЖЕ С КНОПКАМИ СОХРАНЕНИЯ
+    function getDroneRegisterInteractive() {
+        const columns = [
+            "№ п/п",
+            "Фамилия, имя, отчество инструктируемого",
+            "Подпись о прохождении инструктажа"
+        ];
+        return generateEditableRegisterTable(30, columns,
+            "Инструктаж при опасности атаки беспилотных летательных аппаратов (БПЛА)",
+            "Группа 23ПЛ-1, 08.12.2025 г. Куратор Е.С. Кутищева — заполните ФИО и поставьте подпись в графе. После заполнения нажмите «Сохранить как Excel» для скачивания."
+        );
+    }
+
+    // ========= ИНТЕРАКТИВНАЯ ВИКТОРИНА =========
+    function getInteractiveQuizHtml() {
+        const questions = [
+            { text: "1. В честь какого события отмечается День народного единства?", type: "radio", options: ["Освобождение Москвы от польских интервентов в 1612 году", "Победа в Отечественной войне 1812 года", "Окончание Смутного времени в 1613 году", "Взятие Казани Иваном Грозным"], correct: "Освобождение Москвы от польских интервентов в 1612 году" },
+            { text: "2. Какой собор сооружён в Москве в память об избавлении от поляков?", type: "radio", options: ["Храм Христа Спасителя", "Казанский собор", "Успенский собор", "Собор Василия Блаженного"], correct: "Казанский собор" },
+            { text: "3. Перед каким собором установлен памятник Минину и Пожарскому?", type: "radio", options: ["Перед Успенским собором", "Перед собором Василия Блаженного", "Перед Казанским собором", "Перед Храмом Христа Спасителя"], correct: "Перед собором Василия Блаженного" },
+            { text: "4. Какие две крупные задачи ставили Минин и Пожарский?", type: "text", correctKeywords: ["изгнать интервентов", "подготовить условия для формирования русского правительства"], hint: "Напишите обе задачи (например: изгнать интервентов и создать доверенное правительство)" },
+            { text: "5. В каком году в России начали отмечать День народного единства?", type: "radio", options: ["2000", "2004", "2005", "2008"], correct: "2005" },
+            { text: "6. Какую памятную дату заменил День народного единства?", type: "radio", options: ["День Октябрьской революции 7 ноября", "День Конституции", "День защитника Отечества", "День России"], correct: "День Октябрьской революции 7 ноября" },
+            { text: "7. Назовите президента, при котором День народного единства стал красным днём календаря.", type: "radio", options: ["Б.Н. Ельцин", "Д.А. Медведев", "В.В. Путин", "В.С. Черномырдин"], correct: "В.В. Путин" },
+            { text: "8. Какое название носил праздник в XVII веке?", type: "radio", options: ["День освобождения", "День Казанской иконы Божией матери", "День единства Руси", "День Минина и Пожарского"], correct: "День Казанской иконы Божией матери" },
+            { text: "9. Сколько народов населяет территорию России?", type: "text", correctKeywords: ["180", "более 180"], hint: "Напишите цифру или «более 180»" },
+            { text: "10. Что означает слово «единство»? (напишите не менее двух синонимов)", type: "text", correctKeywords: ["общность", "сплочённость", "слитность", "спаянность"], hint: "Пример: общность, сплочённость" },
+            { text: "11. Какие пословицы со словом «единый» вы знаете? (напишите хотя бы одну)", type: "text", correctKeywords: ["когда мы едины", "не хлебом единым", "наша сила в единстве"], hint: "Например: «Когда мы едины – мы непобедимы»" }
+        ];
+
+        let formHtml = `<form id="quizForm" style="display:flex; flex-direction:column; gap:1.5rem;">`;
+        questions.forEach((q, idx) => {
+            formHtml += `<fieldset style="border:1px solid #ddd; border-radius:24px; padding:1.2rem; background:#fefcf8;">
+                            <legend style="font-weight:800; padding:0 0.8rem; color:#2a4b5c;">${q.text}</legend>`;
+            if (q.type === "radio") {
+                q.options.forEach(opt => {
+                    formHtml += `<label style="display:block; margin:0.4rem 0;"><input type="radio" name="q${idx}" value="${opt.replace(/"/g, '&quot;')}"> ${opt}</label>`;
+                });
+            } else {
+                formHtml += `<input type="text" name="q${idx}" style="width:100%; padding:0.6rem; border-radius:16px; border:1px solid #ccc; margin-top:0.5rem;" placeholder="Введите ответ...">`;
+                if (q.hint) formHtml += `<div style="font-size:0.8rem; color:#7b6e5d; margin-top:0.3rem;">💡 ${q.hint}</div>`;
+            }
+            formHtml += `</fieldset>`;
+        });
+        formHtml += `<div style="display:flex; gap:1rem; justify-content:center; margin-top:1rem;">
+                        <button type="button" id="checkQuizBtn" style="background:#a87b51; color:white; border:none; padding:12px 28px; border-radius:40px; font-weight:bold; cursor:pointer;">✅ Проверить ответы</button>
+                        <button type="button" id="resetQuizBtn" style="background:#e0cfbd; color:#2a4b5c; border:none; padding:12px 28px; border-radius:40px; font-weight:bold; cursor:pointer;">🔄 Очистить</button>
+                     </div>
+                     <div id="quizResult" style="margin-top:1.5rem; font-weight:bold; text-align:center; background:#f1ebe3; padding:1rem; border-radius:32px;"></div>
+                     <div id="quizDetails" style="margin-top:1rem; font-size:0.9rem;"></div>
+                    </form>`;
+        const script = `<script>
+            (function() {
+                const questionsData = ${JSON.stringify(questions)};
+                const form = document.getElementById('quizForm');
+                const checkBtn = document.getElementById('checkQuizBtn');
+                const resetBtn = document.getElementById('resetQuizBtn');
+                const resultDiv = document.getElementById('quizResult');
+                const detailsDiv = document.getElementById('quizDetails');
+                function normalize(str) { return str.trim().toLowerCase().replace(/[^а-яёa-z0-9]/gi, ' ').replace(/\\s+/g, ' ').trim(); }
+                function checkAnswer(q, userAnswer, idx) {
+                    if (!userAnswer) return false;
+                    if (q.type === 'radio') return userAnswer === q.correct;
+                    else {
+                        let norm = normalize(userAnswer);
+                        if (idx === 3) { const has1 = norm.includes('изгнать') || norm.includes('интервент'); const has2 = norm.includes('правительств') || norm.includes('доверием'); return has1 && has2; }
+                        else if (idx === 8) return /(более\\s*180|свыше\\s*180|180)/i.test(userAnswer);
+                        else if (idx === 9) { let cnt=0; for(let kw of q.correctKeywords) if(norm.includes(kw)) cnt++; return cnt>=2; }
+                        else if (idx === 10) { const patterns = [/(когда\\s*мы\\s*едины|не\\s*хлебом\\s*единым|наша\\s*сила\\s*в\\s*единстве)/i]; return patterns.some(p => p.test(norm)); }
+                        else return q.correctKeywords.some(kw => norm.includes(kw));
+                    }
+                }
+                function getCorrectAnswerText(q, idx) {
+                    if (q.type === 'radio') return q.correct;
+                    if (idx === 3) return "Изгнать интервентов и подготовить условия для формирования русского правительства, пользующегося доверием населения.";
+                    if (idx === 8) return "более 180 народов";
+                    if (idx === 9) return "общность, сплочённость, слитность, спаянность";
+                    if (idx === 10) return "Любая из пословиц о единстве (например, «Когда мы едины – мы непобедимы»)";
+                    return q.correctKeywords ? q.correctKeywords.join(", ") : "См. правильный ответ";
+                }
+                checkBtn.addEventListener('click', () => {
+                    let score=0, results=[];
+                    for(let i=0;i<questionsData.length;i++){
+                        let userAnswer='';
+                        const input = form.querySelector(\`[name="q\${i}"]\`);
+                        if(input){
+                            if(input.type==='radio'){ const sel = form.querySelector(\`[name="q\${i}"]:checked\`); userAnswer = sel ? sel.value : ''; }
+                            else userAnswer = input.value;
+                        }
+                        const isCorrect = checkAnswer(questionsData[i], userAnswer, i);
+                        if(isCorrect) score++;
+                        results.push({ question: questionsData[i].text, userAnswer: userAnswer||'(не ответили)', correct: isCorrect, correctAnswer: getCorrectAnswerText(questionsData[i], i) });
+                    }
+                    resultDiv.innerHTML = \`🎉 Результат: \${score} из \${questionsData.length} правильных ответов \${score===questionsData.length ? '🏆 Отлично!' : '📚 Попробуйте ещё раз'}\`;
+                    let detailsHtml = '<h3>📝 Детальная проверка:</h3><ul style="list-style:none; padding-left:0;">';
+                    results.forEach(r => { detailsHtml += \`<li style="margin-bottom:1rem; background:#f9f5ef; padding:0.8rem; border-radius:24px;"><strong>\${r.question}</strong><br>➤ Ваш ответ: \${r.userAnswer}<br>✏️ \${r.correct ? '✅ Верно' : \`❌ Неверно. Правильный ответ: \${r.correctAnswer}\`}</li>\`; });
+                    detailsHtml += '</ul>';
+                    detailsDiv.innerHTML = detailsHtml;
+                });
+                resetBtn.addEventListener('click', () => { form.reset(); resultDiv.innerHTML = ''; detailsDiv.innerHTML = ''; });
+            })();
+        <\/script>`;
+        const fullHtml = `<!DOCTYPE html>
+        <html><head><meta charset="UTF-8"><title>Интерактивная викторина ко Дню народного единства</title>
+        <style>body { font-family: 'Segoe UI', system-ui; margin: 2rem; background: #fefaf5; } .quiz-container { max-width: 1000px; margin: 0 auto; background: white; padding: 2rem; border-radius: 48px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); } h1 { color: #2a4b5c; border-left: 5px solid #d6bd9f; padding-left: 1.2rem; } .footer { margin-top: 2rem; font-size: 0.8rem; text-align: center; border-top: 1px solid #e6d6c4; padding-top: 1rem; }</style>
+        </head><body><div class="quiz-container"><h1>📚 Викторина: День народного единства</h1>${formHtml}<div class="footer">Университетский колледж ОГУ им. В.А. Бондаренко</div></div>${script}</body></html>`;
+        return fullHtml;
+    }
+
+    // ========= СТАТИЧЕСКИЕ МАТЕРИАЛЫ =========
+    const historyContent = `
+        <div style="text-align:center;">
+            <img src="https://avatars.mds.yandex.net/i?id=081f4e40b211d1fa72e82daaedb043b200d8b257-6947142-images-thumbs&n=13" alt="Освобождение Москвы 1612" style="max-width:100%; border-radius:24px;">
+            <div class="img-caption">Освобождение Москвы народным ополчением 1612 года</div>
+        </div>
+        <h2>Историческая справка</h2>
+        <p>День народного единства учреждён в память об освобождении Москвы от польских интервентов в 1612 году. Праздник отмечается 4 ноября.</p>
+        <p><strong>Смутное время:</strong> после смерти Ивана Грозного пресеклась династия Рюриковичей. Появились самозванцы, страну раздирали грабежи и разбой. «Семибоярщина» впустила в Кремль польские войска, намереваясь посадить на престол королевича Владислава.</p>
+        <p>В сентябре 1611 года нижегородский земский староста <strong>Кузьма Минин</strong> обратился к горожанам: «Православные люди, похотим помочь Московскому государству, не пожалеем животов наших…» На пост воеводы пригласили князя <strong>Дмитрия Пожарского</strong>.</p>
+        <p>Под знамёна ополчения собралось более 10 тысяч служилых людей, казаков, стрельцов. С чудотворной иконой Казанской Божией Матери 4 ноября 1612 года ополчение взяло штурмом Китай-город и изгнало поляков.</p>
+        <p>В 1613 году Земский Собор избрал царя Михаила Романова. В 1649 году царь Алексей Михайлович установил празднование Казанской иконе Божией Матери. С 2005 года День народного единства – государственный праздник России.</p>
+        <p><em>Патриарх Алексий II:</em> «Пусть новый праздник послужит единению народа, осознанию того, что Россия – наша общая Родина».</p>
+    `;
+    const curfewContent = `<h2>Комендантский час для несовершеннолетних</h2><p><strong>Комендантский час</strong> – запрет на нахождение в общественных местах без сопровождения взрослых. Федеральный закон №124-ФЗ «Об основных гарантиях прав ребёнка» (поправки от 29.04.2009).</p><ul><li>Дети до 7 лет – всегда с родителями/опекунами.</li><li>С 7 до 18 лет – региональные ограничения (как правило, с 23:00 до 6:00, летом с 22:00 до 6:00).</li><li>Штраф на несовершеннолетнего – от 100 до 500 руб., на родителей – до 2000 руб., на юридических лиц – до 50 000 руб.</li><li>При повторных нарушениях возможна постановка на учёт в ПДН, лишение родительских прав.</li></ul>`;
+    const pyroContent = `<h2>Правила безопасного обращения с пиротехникой</h2><p><strong>Пиротехника не может быть абсолютно безопасной!</strong> Чётко соблюдайте инструкцию.</p><ul><li><strong>Запрещается:</strong> носить в карманах, использовать дома, запускать с балкона, держать фитиль у лица, направлять на людей/животных, бросать под ноги, наклоняться над изделием, находиться ближе 15 м от салютов.</li><li>Петарды: чиркнуть о спичечный коробок и отбросить не ближе 5 м. Не задерживать в руке.</li><li>Ракеты: запускать только из трубы или бутылки, закреплённой вертикально.</li><li>После поджога отойти на 15–20 м. Не подходить к несработавшему изделию в течение 15 минут.</li><li>Классы опасности: I (до 0,5 м) – бенгальские огни; II (до 5 м) – петарды; III (до 20 м) – ракеты, салюты.</li></ul>`;
+    const droneMemoContent = `<h2>ПАМЯТКА ПРИ ОБНАРУЖЕНИИ БПЛА</h2><p><strong>БПЛА представляют потенциальную угрозу.</strong> Признаки: визуально (силуэт, мигающий огонёк), на слух (жужжание).</p><ul><li>Не паникуйте, предупредите окружающих.</li><li>Укройтесь в здании без окон.</li><li>Не фотографируйте, не снимайте, не пытайтесь сбить.</li><li>При падении БПЛА не трогайте, сообщите по 112.</li></ul><p><strong>Категорически запрещается:</strong> распространять фото/видео БПЛА в соцсетях.</p>`;
+    const winterLinkContent = `<h2>Правила безопасности в период зимних каникул</h2><p>На сайте колледжа размещены материалы: <a href="https://www.uc.osu.ru/?page_id=7781" target="_blank">https://www.uc.osu.ru/?page_id=7781</a></p>`;
+
+    // === СОЗДАНИЕ КАРТОЧЕК ===
+    function createCard(item) {
+        const card = document.createElement('div');
+        card.className = 'method-card';
+        card.innerHTML = `<div class="card-icon">${item.icon}</div><h4>${item.title}</h4><p>${item.desc}</p>`;
+        card.addEventListener('click', () => {
+            if (item.isQuiz) openInNewTab(getInteractiveQuizHtml(), 'Викторина_День_народного_единства.html');
+            else if (item.isRegisterGeneral) openInNewTab(getGeneralRegisterInteractive(), 'Реестр_инструктажа_общий.html');
+            else if (item.isRegisterDrone) openInNewTab(getDroneRegisterInteractive(), 'Реестр_инструктажа_БПЛА.html');
+            else if (item.linkUrl) window.open(item.linkUrl, '_blank');
+            else if (item.contentHtml) openInNewTab(makeHtmlPage(item.title, item.contentHtml), item.title+'.html');
+        });
+        return card;
+    }
+
+    const unityCards = [
+        { icon: "📖", title: "История праздника", desc: "События 1612 г., Минин и Пожарский", contentHtml: historyContent },
+        { icon: "❓", title: "Викторина", desc: "Интерактивная проверка знаний (11 вопросов)", isQuiz: true }
+    ];
+    const safetyCards = [
+        { icon: "🌙", title: "Комендантский час", desc: "Закон, штрафы, ответственность", contentHtml: curfewContent },
+        { icon: "🧨", title: "Пиротехника", desc: "Правила запуска, классы опасности", contentHtml: pyroContent },
+        { icon: "🚁", title: "Памятка по БПЛА", desc: "Что делать при обнаружении дрона", contentHtml: droneMemoContent },
+        { icon: "❄️", title: "Зимние каникулы", desc: "Ссылка на официальные материалы", linkUrl: "https://www.uc.osu.ru/?page_id=7781", contentHtml: winterLinkContent }
+    ];
+    const registerCards = [
+        { icon: "📋", title: "Реестр инструктажа (общий)", desc: "27 стр., 8 тем (редактируемый + сохранение в Excel)", isRegisterGeneral: true },
+        { icon: "📄", title: "Реестр инструктажа по БПЛА", desc: "30 чел., сохранение в Excel", isRegisterDrone: true }
+    ];
+
+    const unityGrid = document.getElementById('unity-grid');
+    const safetyGrid = document.getElementById('safety-grid');
+    const registersGrid = document.getElementById('registers-grid');
+    unityCards.forEach(c => unityGrid.appendChild(createCard(c)));
+    safetyCards.forEach(c => safetyGrid.appendChild(createCard(c)));
+    registerCards.forEach(c => registersGrid.appendChild(createCard(c)));
+
+    // Анимация при скролле
+    function isElementInViewport(el, offset = 80) {
+        const rect = el.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        return rect.top < windowHeight - offset && rect.bottom > offset;
+    }
+    function updateAnimations() {
+        document.querySelectorAll('.method-card').forEach(card => {
+            const visible = isElementInViewport(card, 90);
+            if (visible && !card.classList.contains('animate-in')) card.classList.add('animate-in');
+            else if (!visible && card.classList.contains('animate-in')) card.classList.remove('animate-in');
+        });
+    }
+    window.addEventListener('scroll', updateAnimations);
+    window.addEventListener('resize', updateAnimations);
+    setTimeout(updateAnimations, 100);
+    updateAnimations();
+</script>
+</body>
+</html>
